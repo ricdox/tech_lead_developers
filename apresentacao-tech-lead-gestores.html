@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa Tech Lead | Gestores | Jun/2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #4B2480;
+      --purple-light: #6B3FA0;
+      --red: #E84B4B;
+      --orange: #F4662A;
+      --cream: #F3EEE4;
+      --white: #FFFFFF;
+      --gray: #6B6B6B;
+      --green: #2ECC71;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .deck-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+    }
+
+    .nav-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.22); }
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: white; }
+
+    /* ─── SLIDE CONTAINER ─── */
+    .slide-container {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    /* ─── SLIDE 1: CAPA ─── */
+    #s1 {
+      background: var(--purple);
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .s1-left {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10% 8%;
+    }
+    .s1-tag {
+      background: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.9);
+      font-size: clamp(9px,1.1vw,13px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .s1-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3.6vw, 46px);
+      font-weight: 800;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .s1-title span { color: #FFB347; }
+    .s1-sub {
+      font-size: clamp(11px, 1.3vw, 16px);
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .s1-meta {
+      display: flex;
+      gap: 24px;
+    }
+    .s1-meta-item {
+      text-align: center;
+    }
+    .s1-meta-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 30px);
+      font-weight: 800;
+      color: #FFB347;
+    }
+    .s1-meta-item .lbl {
+      font-size: clamp(9px, 1vw, 12px);
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .s1-right {
+      flex: 0.9;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8%;
+      gap: 12px;
+    }
+    .agenda-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 12px 16px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .agenda-num {
+      background: var(--orange);
+      color: white;
+      font-weight: 700;
+      font-size: clamp(10px, 1.2vw, 14px);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .agenda-text {
+      font-size: clamp(9px, 1.1vw, 13px);
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .petlove-logo {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 10;
+      line-height: 0;
+    }
+
+    /* ─── SLIDE GENÉRICO: LAYOUT PADRÃO ─── */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      padding: 5% 6%;
+    }
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 5%;
+    }
+    .slide-icon {
+      background: var(--purple);
+      color: white;
+      width: clamp(32px, 4vw, 48px);
+      height: clamp(32px, 4vw, 48px);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(14px, 1.8vw, 20px);
+      flex-shrink: 0;
+    }
+    .slide-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.6vw, 34px);
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1.15;
+    }
+    .slide-sub {
+      font-size: clamp(9px, 1.05vw, 13px);
+      color: var(--gray);
+      margin-top: 4px;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .logo-fixed {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 10;
+      line-height: 0;
+    }
+
+    /* ─── SLIDE 2: CARGO vs FUNÇÃO ─── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .concept-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border-top: 4px solid var(--purple);
+    }
+    .concept-card.highlight { border-top-color: var(--orange); }
+    .concept-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(12px, 1.5vw, 18px);
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 8px;
+    }
+    .concept-card p {
+      font-size: clamp(9px, 1.05vw, 13px);
+      color: #444;
+      line-height: 1.55;
+    }
+    .concept-card .tag-example {
+      margin-top: 10px;
+      background: #F0EAF9;
+      color: var(--purple);
+      font-size: clamp(8px, 0.95vw, 11px);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .concept-card.highlight .tag-example { background: #FFF0E6; color: var(--orange); }
+
+    .legal-bar {
+      background: white;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid #2ECC71;
+    }
+    .legal-bar .icon { font-size: clamp(16px, 2vw, 22px); }
+    .legal-bar p { font-size: clamp(9px, 1.05vw, 13px); color: #333; line-height: 1.45; }
+    .legal-bar strong { color: var(--purple); }
+
+    /* ─── SLIDE 3: PARTICIPANTES ─── */
+    .person-row {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .person-row.header {
+      background: var(--purple);
+      color: white;
+      font-size: clamp(8px, 0.9vw, 11px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 10px 20px;
+    }
+    .person-name {
+      font-weight: 700;
+      font-size: clamp(10px, 1.2vw, 15px);
+      color: var(--purple);
+    }
+    .person-cargo {
+      font-size: clamp(9px, 1vw, 12px);
+      color: #888;
+    }
+    .person-squad {
+      font-size: clamp(8px, 0.95vw, 12px);
+      color: #555;
+      line-height: 1.3;
+    }
+    .person-sal {
+      font-size: clamp(10px, 1.1vw, 14px);
+      font-weight: 600;
+      color: #333;
+    }
+    .period-badge {
+      background: #F0EAF9;
+      color: var(--purple);
+      font-size: clamp(7px, 0.85vw, 10px);
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    /* ─── SLIDE 4: TETO SALARIAL ─── */
+    .band-section {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .band-title {
+      font-size: clamp(9px, 1.05vw, 13px);
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .band-bar-wrap {
+      position: relative;
+      height: 12px;
+      background: #EEE;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .band-bar {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #D8C5F0, var(--purple));
+    }
+    .band-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(8px, 0.9vw, 11px);
+      color: #888;
+    }
+    .band-mid-label {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--purple);
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+    }
+    .person-marker {
+      position: absolute;
+      top: -8px;
+      transform: translateX(-50%);
+      font-size: 14px;
+    }
+    .person-marker-label {
+      position: absolute;
+      top: 18px;
+      transform: translateX(-50%);
+      font-size: clamp(7px, 0.8vw, 9px);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .band-people {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .bp-chip {
+      background: #F4EEF9;
+      border: 1px solid #D8C5F0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: clamp(8px, 0.9vw, 11px);
+    }
+    .bp-chip .bp-name { font-weight: 700; color: var(--purple); }
+    .bp-chip .bp-val { color: #555; }
+
+    .salary-vis {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sv-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .sv-name {
+      font-size: clamp(9px, 1vw, 12px);
+      font-weight: 600;
+      color: var(--purple);
+    }
+    .sv-bar-track {
+      height: 22px;
+      background: #EEE;
+      border-radius: 6px;
+      position: relative;
+      overflow: visible;
+    }
+    .sv-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      position: absolute;
+      top: 0; left: 0;
+    }
+    .sv-bar-ceil {
+      position: absolute;
+      right: 0; top: -4px; bottom: -4px;
+      width: 3px;
+      background: #E84B4B;
+      border-radius: 2px;
+    }
+    .sv-bar-ceil-label {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(7px, 0.8vw, 9px);
+      color: #E84B4B;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sv-val {
+      font-size: clamp(9px, 1vw, 12px);
+      font-weight: 700;
+      color: #333;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .legend-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+      font-size: clamp(8px, 0.85vw, 10px);
+      color: #888;
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ─── SLIDE 5: SIMULAÇÃO ─── */
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .sim-table th {
+      background: var(--purple);
+      color: white;
+      font-size: clamp(8px, 0.95vw, 12px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .sim-table th:first-child { border-radius: 8px 0 0 0; }
+    .sim-table th:last-child { border-radius: 0 8px 0 0; text-align: right; }
+    .sim-table td {
+      padding: 11px 14px;
+      font-size: clamp(9px, 1.05vw, 13px);
+      border-bottom: 1px solid #EEE;
+      background: white;
+      vertical-align: middle;
+    }
+    .sim-table td:last-child { text-align: right; }
+    .sim-table tr:last-child td { border-bottom: none; }
+    .sim-table .td-name { font-weight: 600; color: var(--purple); }
+    .sim-table .td-grat { color: var(--orange); font-weight: 700; }
+    .sim-table .td-total { font-weight: 700; color: #222; }
+    .sim-table .row-total {
+      background: #F0EAF9;
+    }
+    .sim-table .row-total td {
+      background: #F0EAF9;
+      font-weight: 700;
+      color: var(--purple);
+      font-size: clamp(10px, 1.1vw, 14px);
+    }
+    .encargos-note {
+      background: white;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .encargos-note p {
+      font-size: clamp(8px, 0.9vw, 11px);
+      color: #666;
+      line-height: 1.5;
+    }
+    .encargos-note strong { color: var(--purple); }
+    .summary-chips {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .s-chip {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 20px;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+    .s-chip .sc-val {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 2vw, 26px);
+      font-weight: 800;
+      color: var(--purple);
+    }
+    .s-chip .sc-label {
+      font-size: clamp(8px, 0.9vw, 11px);
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+    }
+    .s-chip.orange .sc-val { color: var(--orange); }
+
+    /* ─── SLIDE 6: PRÓXIMOS PASSOS ─── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .tl-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+    }
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 36px;
+      flex-shrink: 0;
+    }
+    .tl-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .tl-dot.done { background: #2ECC71; }
+    .tl-dot.warn { background: var(--orange); }
+    .tl-line {
+      width: 2px;
+      background: #DDD;
+      flex: 1;
+      min-height: 20px;
+    }
+    .tl-content {
+      background: white;
+      border-radius: 10px;
+      padding: 12px 16px;
+      flex: 1;
+      margin-bottom: 10px;
+    }
+    .tl-content h4 {
+      font-size: clamp(10px, 1.15vw, 14px);
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+    .tl-content p {
+      font-size: clamp(8px, 0.95vw, 12px);
+      color: #666;
+      line-height: 1.5;
+    }
+    .tl-date {
+      font-size: clamp(8px, 0.9vw, 11px);
+      font-weight: 600;
+      color: var(--orange);
+      background: #FFF0E6;
+      padding: 2px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .two-col-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .step-card {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .step-card .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.5vw, 32px);
+      font-weight: 800;
+      color: #EEE;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .step-card h4 {
+      font-size: clamp(10px, 1.15vw, 14px);
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+    .step-card p {
+      font-size: clamp(8px, 0.9vw, 11px);
+      color: #666;
+      line-height: 1.5;
+    }
+    .step-card .step-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: clamp(7px, 0.85vw, 10px);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .step-card .step-badge.green { background: #E6F9F0; color: #1A8C55; }
+    .step-card .step-badge.orange { background: #FFF0E6; color: var(--orange); }
+
+    /* ─── PAGE NUMBER ─── */
+    .page-num {
+      position: absolute;
+      bottom: 14px;
+      right: 20px;
+      font-size: clamp(8px, 0.9vw, 11px);
+      color: #BBB;
+    }
+
+    /* keyboard hint */
+    .keyboard-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-nav">
+  <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)" disabled>&#8249;</button>
+  <div class="progress-dots" id="dots"></div>
+  <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">&#8250;</button>
+  <span id="slide-counter" style="min-width:44px;text-align:center"></span>
+</div>
+
+<div class="slide-container">
+
+  <!-- ─── SLIDE 1: CAPA ─── -->
+  <div class="slide active" id="s1">
+    <div class="s1-left">
+      <span class="s1-tag">Petlove Tecnologia · RH</span>
+      <h1 class="s1-title">Programa<br><span>Tech Lead</span><br>Abril / 2026</h1>
+      <p class="s1-sub">Atualização para gestores da área<br>sobre a formalização do programa.</p>
+      <div class="s1-meta">
+        <div class="s1-meta-item"><div class="num">3</div><div class="lbl">Participantes</div></div>
+        <div class="s1-meta-item"><div class="num">6</div><div class="lbl">Meses</div></div>
+        <div class="s1-meta-item"><div class="num">Out/26</div><div class="lbl">Conclusão</div></div>
+      </div>
+    </div>
+    <div class="s1-right">
+      <div style="font-size:clamp(11px,1.2vw,14px);color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:8px;">Agenda</div>
+      <div class="agenda-card"><div class="agenda-num">1</div><div class="agenda-text">O que é cargo e o que é função</div></div>
+      <div class="agenda-card"><div class="agenda-num">2</div><div class="agenda-text">Quanto isso vai onerar de custo</div></div>
+      <div class="agenda-card"><div class="agenda-num">3</div><div class="agenda-text">Verificar o teto do salário</div></div>
+      <div class="agenda-card"><div class="agenda-num">4</div><div class="agenda-text">Simulação de custos mensais</div></div>
+    </div>
+    <div class="petlove-logo"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+    <div class="page-num">1 / 6</div>
+  </div>
+
+  <!-- ─── SLIDE 2: CARGO vs FUNÇÃO ─── -->
+  <div class="slide" id="s2">
+    <div class="slide-content">
+      <div class="logo-fixed"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+      <div class="slide-header">
+        <div class="slide-icon">⚖️</div>
+        <div>
+          <div class="slide-title">O que é Cargo e o que é Função?</div>
+          <div class="slide-sub">Tópico 1 da Agendafundamento jurídico da proposta</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="concept-card">
+            <h3>📋 Cargo</h3>
+            <p>Posição formal registrada na CTPS e no sistema. Define a faixa salarial e o enquadramento na estrutura de cargos da empresa.</p>
+            <span class="tag-example">Exemplo: Desenvolvedor SR</span>
+          </div>
+          <div class="concept-card highlight">
+            <h3>🎯 Função</h3>
+            <p>Atividade efetivamente exercida no dia a dia. Uma pessoa pode exercer uma função diferente do seu cargo formaldesde que devidamente documentada.</p>
+            <span class="tag-example">Exemplo: Atuando como Tech Lead</span>
+          </div>
+        </div>
+        <div class="legal-bar">
+          <div class="icon">✅</div>
+          <p><strong>Proposta aprovada: Gratificação de Função (CLT Art. 457/468 + Súmula 372 TST)</strong><br>
+          Pagamento adicional mensal pela função exercida, sem alterar o cargo registrado. Menor risco jurídicoa gratificação pode ser revertida ao final do programa sem configurar rebaixamento de cargo.</p>
+        </div>
+        <div class="legal-bar" style="border-left-color: #FFB347;">
+          <div class="icon">📝</div>
+          <p><strong>Instrumento: Anuência Escrita</strong><br>
+          Documento assinado pelo colaborador concordando expressamente com o caráter temporário e condicional da função. Essencial para segurança jurídica.</p>
+        </div>
+      </div>
+      <div class="page-num">2 / 6</div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 3: PARTICIPANTES ─── -->
+  <div class="slide" id="s3">
+    <div class="slide-content">
+      <div class="logo-fixed"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+      <div class="slide-header">
+        <div class="slide-icon">👥</div>
+        <div>
+          <div class="slide-title">Os 3 ParticipantesAbril/2026</div>
+          <div class="slide-sub">Tópico 2 da Agendaquem são e seus contextos</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="person-row header">
+          <div>Nome</div>
+          <div>Squad / Contexto</div>
+          <div>Salário Atual</div>
+          <div>Período</div>
+        </div>
+        <div class="person-row" style="border-left: 3px solid var(--purple);">
+          <div>
+            <div class="person-name">Samuel Honorato</div>
+            <div class="person-cargo">Desenvolvedor SR</div>
+          </div>
+          <div class="person-squad">Vaga de Tech Lead do Alex Juchem</div>
+          <div class="person-sal">R$ 12.867,34</div>
+          <div><span class="period-badge">abr/26 → out/26</span></div>
+        </div>
+        <div class="person-row" style="border-left: 3px solid var(--purple);">
+          <div>
+            <div class="person-name">Matheus Affonso</div>
+            <div class="person-cargo">Desenvolvedor SR</div>
+          </div>
+          <div class="person-squad">Vaga nova: Credenciados / VetloversAlavanca B2B</div>
+          <div class="person-sal">R$ 12.159,92</div>
+          <div><span class="period-badge">abr/26 → out/26</span></div>
+        </div>
+        <div class="person-row" style="border-left: 3px solid var(--purple);">
+          <div>
+            <div class="person-name">Jéssica Vachelli</div>
+            <div class="person-cargo">Desenvolvedor SR</div>
+          </div>
+          <div class="person-squad">Vaga nova: RetençãoGrowth / Experiência</div>
+          <div class="person-sal">R$ 10.400,00</div>
+          <div><span class="period-badge">abr/26 → out/26</span></div>
+        </div>
+        <div style="background:white;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-top:4px;">
+          <span style="font-size:18px;">ℹ️</span>
+          <p style="font-size:clamp(8px,0.95vw,12px);color:#666;line-height:1.5;">Todos os três estão registrados atualmente como <strong style="color:var(--purple)">Desenvolvedor SR</strong>. A função de <em>Tech Lead em treinamento</em> é exercida na prática mas ainda sem registroesta proposta regulariza essa situação.</p>
+        </div>
+      </div>
+      <div class="page-num">3 / 6</div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 4: TETO SALARIAL ─── -->
+  <div class="slide" id="s4">
+    <div class="slide-content">
+      <div class="logo-fixed"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+      <div class="slide-header">
+        <div class="slide-icon">📊</div>
+        <div>
+          <div class="slide-title">Posicionamento na Banda 50-51Dev SR</div>
+          <div class="slide-sub">Tópico 3 da Agendaonde cada colaborador está dentro da faixa salarial atual</div>
+        </div>
+      </div>
+      <div class="slide-body">
+
+        <!-- Band header card -->
+        <div style="background:var(--purple);border-radius:10px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="color:rgba(255,255,255,0.7);font-size:clamp(8px,0.9vw,11px);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;">Banda 50-51 · Desenvolvedor SR Digital · SP</div>
+          <div style="display:flex;gap:28px;align-items:center;">
+            <div style="text-align:center;">
+              <div style="font-size:clamp(8px,0.85vw,10px);color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;">Mínimo</div>
+              <div style="font-size:clamp(12px,1.5vw,18px);font-weight:800;color:white;">R$ 9.532</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:clamp(8px,0.85vw,10px);color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;">Midpoint</div>
+              <div style="font-size:clamp(12px,1.5vw,18px);font-weight:800;color:#FFB347;">R$ 11.915</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:clamp(8px,0.85vw,10px);color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;">Teto</div>
+              <div style="font-size:clamp(12px,1.5vw,18px);font-weight:800;color:#FF7676;">R$ 14.298</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posicionamento visual de cada pessoa -->
+        <div style="background:white;border-radius:10px;padding:16px 20px;">
+          <div style="font-size:clamp(8px,0.9vw,11px);font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Posicionamento atual (salário base) e com gratificação (+R$ 1.000)</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+
+            <!-- Samuel70% base, 90% com grat -->
+            <!-- base: (12867.34-9532)/4766 = 70% | com grat: (13867.34-9532)/4766 = 91% -->
+            <div style="display:grid;grid-template-columns:130px 1fr 170px;gap:12px;align-items:center;">
+              <div>
+                <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--purple)">Samuel H.</div>
+                <div style="font-size:clamp(8px,0.85vw,10px);color:#AAA;">Dev SR</div>
+              </div>
+              <div style="position:relative;height:28px;">
+                <!-- trilho -->
+                <div style="position:absolute;inset:6px 0;background:#EEE;border-radius:4px;"></div>
+                <!-- midpoint marker -->
+                <div style="position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:#D0C0E8;border-radius:2px;"></div>
+                <!-- barra base -->
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:70%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;opacity:0.5;"></div>
+                <!-- barra com gratificação -->
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:91%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;"></div>
+                <!-- teto marker -->
+                <div style="position:absolute;right:0;top:0;bottom:0;width:3px;background:#E84B4B;border-radius:2px;"></div>
+                <span style="position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:7px;color:#E84B4B;font-weight:700;">TETO</span>
+              </div>
+              <div style="font-size:clamp(8px,0.9vw,11px);text-align:right;line-height:1.5;">
+                <div><span style="color:#888;">Base:</span> <strong style="color:#333;">R$ 12.867,34</strong> <span style="color:#AAA;font-size:9px;">(70%)</span></div>
+                <div><span style="color:#888;">+Grat.:</span> <strong style="color:var(--orange);">R$ 13.867,34</strong> <span style="color:#AAA;font-size:9px;">(91%)</span></div>
+              </div>
+            </div>
+
+            <!-- Matheus55% base, 75% com grat -->
+            <!-- base: (12159.92-9532)/4766 = 55% | com grat: (13159.92-9532)/4766 = 76% -->
+            <div style="display:grid;grid-template-columns:130px 1fr 170px;gap:12px;align-items:center;">
+              <div>
+                <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--purple)">Matheus A.</div>
+                <div style="font-size:clamp(8px,0.85vw,10px);color:#AAA;">Dev SR</div>
+              </div>
+              <div style="position:relative;height:28px;">
+                <div style="position:absolute;inset:6px 0;background:#EEE;border-radius:4px;"></div>
+                <div style="position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:#D0C0E8;border-radius:2px;"></div>
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:55%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;opacity:0.5;"></div>
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:76%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;"></div>
+                <div style="position:absolute;right:0;top:0;bottom:0;width:3px;background:#E84B4B;border-radius:2px;"></div>
+                <span style="position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:7px;color:#E84B4B;font-weight:700;">TETO</span>
+              </div>
+              <div style="font-size:clamp(8px,0.9vw,11px);text-align:right;line-height:1.5;">
+                <div><span style="color:#888;">Base:</span> <strong style="color:#333;">R$ 12.159,92</strong> <span style="color:#AAA;font-size:9px;">(55%)</span></div>
+                <div><span style="color:#888;">+Grat.:</span> <strong style="color:var(--orange);">R$ 13.159,92</strong> <span style="color:#AAA;font-size:9px;">(76%)</span></div>
+              </div>
+            </div>
+
+            <!-- Jéssica18% base, 39% com grat -->
+            <!-- base: (10400-9532)/4766 = 18% | com grat: (11400-9532)/4766 = 39% -->
+            <div style="display:grid;grid-template-columns:130px 1fr 170px;gap:12px;align-items:center;">
+              <div>
+                <div style="font-size:clamp(10px,1.1vw,13px);font-weight:700;color:var(--purple)">Jéssica V.</div>
+                <div style="font-size:clamp(8px,0.85vw,10px);color:#AAA;">Dev SR</div>
+              </div>
+              <div style="position:relative;height:28px;">
+                <div style="position:absolute;inset:6px 0;background:#EEE;border-radius:4px;"></div>
+                <div style="position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:#D0C0E8;border-radius:2px;"></div>
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:18%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;opacity:0.5;"></div>
+                <div style="position:absolute;top:6px;bottom:6px;left:0;width:39%;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:4px;"></div>
+                <div style="position:absolute;right:0;top:0;bottom:0;width:3px;background:#E84B4B;border-radius:2px;"></div>
+                <span style="position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:7px;color:#E84B4B;font-weight:700;">TETO</span>
+              </div>
+              <div style="font-size:clamp(8px,0.9vw,11px);text-align:right;line-height:1.5;">
+                <div><span style="color:#888;">Base:</span> <strong style="color:#333;">R$ 10.400,00</strong> <span style="color:#AAA;font-size:9px;">(18%)</span></div>
+                <div><span style="color:#888;">+Grat.:</span> <strong style="color:var(--orange);">R$ 11.400,00</strong> <span style="color:#AAA;font-size:9px;">(39%)</span></div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Legend -->
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid #EEE;display:flex;gap:18px;font-size:clamp(7px,0.82vw,10px);color:#999;align-items:center;">
+            <span><span style="display:inline-block;width:14px;height:6px;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:2px;vertical-align:middle;opacity:0.5;margin-right:4px;"></span>Salário base atual</span>
+            <span><span style="display:inline-block;width:14px;height:6px;background:linear-gradient(90deg,#D8C5F0,var(--purple));border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Base + gratificação</span>
+            <span><span style="display:inline-block;width:3px;height:10px;background:#E84B4B;border-radius:1px;vertical-align:middle;margin-right:4px;"></span>Teto da banda (R$ 14.298)</span>
+            <span><span style="display:inline-block;width:2px;height:10px;background:#D0C0E8;border-radius:1px;vertical-align:middle;margin-right:4px;"></span>Midpoint (R$ 11.915)</span>
+            <span style="margin-left:auto;color:var(--green);font-weight:600;">✅ Todos permanecem dentro da banda com a gratificação</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="page-num">4 / 6</div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 5: SIMULAÇÃO DE CUSTOS ─── -->
+  <div class="slide" id="s5">
+    <div class="slide-content">
+      <div class="logo-fixed"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+      <div class="slide-header">
+        <div class="slide-icon">💰</div>
+        <div>
+          <div class="slide-title">Simulação de Custos Mensais</div>
+          <div class="slide-sub">Tópico 4 da Agendaimpacto financeiro da gratificação de R$ 1.000/mês</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>Colaborador</th>
+              <th>Salário Atual</th>
+              <th>+ Gratificação</th>
+              <th>Total Mensal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-name">Samuel Honorato</td>
+              <td>R$ 12.867,34</td>
+              <td class="td-grat">+ R$ 1.000,00</td>
+              <td class="td-total">R$ 13.867,34</td>
+            </tr>
+            <tr>
+              <td class="td-name">Matheus Affonso</td>
+              <td>R$ 12.159,92</td>
+              <td class="td-grat">+ R$ 1.000,00</td>
+              <td class="td-total">R$ 13.159,92</td>
+            </tr>
+            <tr>
+              <td class="td-name">Jéssica Vachelli</td>
+              <td>R$ 10.400,00</td>
+              <td class="td-grat">+ R$ 1.000,00</td>
+              <td class="td-total">R$ 11.400,00</td>
+            </tr>
+            <tr class="row-total">
+              <td colspan="2"><strong>Total adicional (3 colaboradores)</strong></td>
+              <td class="td-grat" style="color:var(--purple);font-size:clamp(10px,1.2vw,15px)"><strong>+ R$ 3.000,00/mês</strong></td>
+              <td style="font-size:clamp(10px,1.2vw,15px)"><strong>R$ 38.427,26/mês</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div class="s-chip">
+            <div class="sc-val">R$ 3.000</div>
+            <div class="sc-label">Custo bruto adicional / mês</div>
+          </div>
+          <div class="s-chip orange">
+            <div class="sc-val">~ R$ 4.750</div>
+            <div class="sc-label">Com encargos CLT (~58%) / mês</div>
+          </div>
+          <div class="s-chip">
+            <div class="sc-val">~ R$ 57.000</div>
+            <div class="sc-label">Impacto anual (6 meses = R$ 28.500)</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="page-num">5 / 6</div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 6: PRÓXIMOS PASSOS ─── -->
+  <div class="slide" id="s6">
+    <div class="slide-content">
+      <div class="logo-fixed"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C2D91"/><text x="8" y="32" font-family="Georgia,serif" font-size="27" fill="white" font-weight="bold" font-style="italic">p</text><text x="27" y="15" font-size="13" fill="#E8453C">♥</text></svg></div>
+      <div class="slide-header">
+        <div class="slide-icon">🗓️</div>
+        <div>
+          <div class="slide-title">Próximos Passos</div>
+          <div class="slide-sub">Formalização do programa e caminho até outubro/2026</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <!-- 5 steps: grid 3+2 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div class="step-card" style="padding:10px 14px;">
+            <div class="step-num" style="font-size:clamp(16px,2vw,24px);margin-bottom:4px;">01</div>
+            <h4>Validação em orçamento</h4>
+            <p>Confirmar disponibilidade orçamentária para os R$ 3.000/mês de gratificação com a área financeira e gestores responsáveis.</p>
+            <span class="step-badge orange">Imediato</span>
+          </div>
+          <div class="step-card" style="padding:10px 14px;">
+            <div class="step-num" style="font-size:clamp(16px,2vw,24px);margin-bottom:4px;">02</div>
+            <h4>Aprovação da proposta</h4>
+            <p>Validação com gestores e área jurídica da gratificação de R$ 1.000 como instrumento de formalização do período de teste.</p>
+            <span class="step-badge orange">Imediato</span>
+          </div>
+          <div class="step-card" style="padding:10px 14px;">
+            <div class="step-num" style="font-size:clamp(16px,2vw,24px);margin-bottom:4px;">03</div>
+            <h4>Emissão da Anuência Escrita</h4>
+            <p>Cada colaborador assina documento reconhecendo o caráter temporário e condicional da função e da gratificação.</p>
+            <span class="step-badge orange">Jun/2026</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="step-card" style="padding:10px 14px;">
+            <div class="step-num" style="font-size:clamp(16px,2vw,24px);margin-bottom:4px;">04</div>
+            <h4>Definir critérios de avaliação</h4>
+            <p>Estabelecer junto aos gestores os critérios objetivos para outubro: competências técnicas e de liderança esperadas.</p>
+            <span class="step-badge orange">Jul/2026</span>
+          </div>
+          <div class="step-card" style="padding:10px 14px;">
+            <div class="step-num" style="font-size:clamp(16px,2vw,24px);margin-bottom:4px;">05</div>
+            <h4>Avaliação finalOut/2026</h4>
+            <p><strong>✅ Aprovado:</strong> Promoção formal Tech Lead (Banda 52-53).<br><strong>❌ Não aprovado:</strong> Encerramento da gratificação (Súmula 372 TST), retorno à função Dev SR.</p>
+            <span class="step-badge green">Out/2026</span>
+          </div>
+        </div>
+
+        <div style="background:white;border-radius:7px;padding:8px 14px;display:flex;align-items:center;gap:8px;margin-top:2px;">
+          <span style="font-size:14px;flex-shrink:0;">📌</span>
+          <p style="font-size:clamp(7px,0.82vw,10px);color:#666;line-height:1.4;">
+            <strong style="color:var(--purple)">Importante:</strong> Cargo registrado permanece <em>Desenvolvedor SR</em> durante todo o período. A gratificação <strong>não incorpora ao salário base</strong> nos 12 mesesSúmula 372 TST garante revogabilidade para cargos de confiança.
+          </p>
+        </div>
+      </div>
+      <div class="page-num">6 / 6</div>
+    </div>
+  </div>
+
+</div><!-- /.slide-container -->
+
+<div class="keyboard-hint">← → para navegar &nbsp;·&nbsp; clique nos pontos</div>
+
+<script>
+  const totalSlides = 6;
+  let current = 1;
+
+  const dotsEl = document.getElementById('dots');
+  const counter = document.getElementById('slide-counter');
+
+  // Build dots
+  for (let i = 1; i <= totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    document.getElementById('s' + current).classList.remove('active');
+    document.querySelectorAll('.dot')[current - 1].classList.remove('active');
+    current = Math.max(1, Math.min(n, totalSlides));
+    document.getElementById('s' + current).classList.add('active');
+    document.querySelectorAll('.dot')[current - 1].classList.add('active');
+    document.getElementById('prev-btn').disabled = current === 1;
+    document.getElementById('next-btn').disabled = current === totalSlides;
+    counter.textContent = current + ' / ' + totalSlides;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+
+  // Init counter
+  counter.textContent = '1 / ' + totalSlides;
+  document.getElementById('prev-btn').disabled = true;
+</script>
+</body>
+</html>
